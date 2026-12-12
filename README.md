@@ -22,8 +22,8 @@ A full-stack airport operations application for organizing flights, gates, emplo
 Requirements: Node.js, npm, and a PostgreSQL database.
 
 ```bash
-git clone https://github.com/AhmedAmineBejaoui/aireport_management_system.git
-cd aireport_management_system
+git clone https://github.com/AhmedAmineBejaoui/airport-management-system.git
+cd airport-management-system
 npm ci
 ```
 
