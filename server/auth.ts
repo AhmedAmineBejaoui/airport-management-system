@@ -29,6 +29,11 @@ async function comparePasswords(supplied: string, stored: string) {
   return timingSafeEqual(hashedBuf, suppliedBuf);
 }
 
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET is required. Set it before starting the application.");
+}
+
 export function setupAuth(app: Express) {
   // Create PostgreSQL session store
   const PostgresSessionStore = connectPg(session);
@@ -38,7 +43,7 @@ export function setupAuth(app: Express) {
   });
 
   const sessionSettings: session.SessionOptions = {
-    secret: process.env.SESSION_SECRET || 'airport-management-secret-key',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     store: sessionStore,
