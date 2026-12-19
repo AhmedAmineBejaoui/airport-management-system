@@ -1,3 +1,30 @@
+<!-- portfolio-language-guide -->
+# airport-management-system
+
+**English** · [Deutsch](#deutsch) · [Français](#français)
+
+Airport operations for flights, gates, passengers and staff. · TypeScript
+
+<details>
+<summary>Deutsch</summary>
+
+## Deutsch
+
+Flughafenverwaltung für Flüge, Gates, Passagiere und Personal. · TypeScript
+
+</details>
+
+<details>
+<summary>Français</summary>
+
+## Français
+
+Gestion des vols, portes, passagers et employés d’un aéroport. · TypeScript
+
+</details>
+
+---
+
 # Airport Management System
 
 A full-stack airport operations application for organizing flights, gates, employees, and passengers.
