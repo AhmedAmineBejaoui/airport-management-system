@@ -81,4 +81,4 @@ Keep real credentials in your local environment or secret store. Do not commit p
 - `server/` — authentication, API routes, and data handlers
 - `shared/` — database schema and shared types
 
-This is a portfolio application. Review its implementation and configuration before using it with real passenger or operational data.
+Business API requests require a signed-in session; authentication responses expose only the public user ID and username. HTTP request logs do not include response bodies. Run `npm run test:security` for focused regression tests. The Airport API security workflow additionally builds the application and verifies real registration, login, logout, and authenticated endpoints using a disposable PostgreSQL service and synthetic data. Registration remains open; this change does not add staff roles or per-resource authorization. This is a portfolio application. Review its implementation and configuration before using it with real passenger or operational data.
