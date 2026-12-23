@@ -7,6 +7,7 @@ import { promisify } from "util";
 import { storage } from "./storage";
 import { User as SelectUser } from "@shared/schema";
 import connectPg from "connect-pg-simple";
+import { publicUser } from "./api-security";
 
 declare global {
   namespace Express {
@@ -87,12 +88,13 @@ export function setupAuth(app: Express) {
 
     req.login(user, (err) => {
       if (err) return next(err);
-      res.status(201).json(user);
+      res.status(201).json(publicUser(user));
     });
   });
 
   app.post("/api/login", passport.authenticate("local"), (req, res) => {
-    res.status(200).json(req.user);
+    if (!req.user) return res.sendStatus(401);
+    res.status(200).json(publicUser(req.user));
   });
 
   app.post("/api/logout", (req, res, next) => {
@@ -104,6 +106,6 @@ export function setupAuth(app: Express) {
 
   app.get("/api/user", (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
-    res.json(req.user);
+    res.json(publicUser(req.user));
   });
 }
